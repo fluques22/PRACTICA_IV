@@ -62,7 +62,7 @@ export const typeDefs = `#graphql
         pelicula (id: ID!): Pelicula
         sesion (id: ID!): Sesion
         sesiones (peliculaId: ID desde: String hasta: String pagina: Int limite: Int): PaginaSesiones!
-        reservasCliente (cliente: String!): [Reservas!]!
+        reservasCliente (cliente: String!): [Reserva!]!
     }
 
     type Mutation{

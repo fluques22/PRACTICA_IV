@@ -1,5 +1,5 @@
 import {MongoClient} from "mongodb";
-import {Collection} from "mongodb";
+import type {Collection} from "mongodb";
 import type {PeliculaT} from "../models/types.js"
 import type {SalaT} from "../models/types.js"
 import type {SesionT, ReservaT} from "../models/types.js"
