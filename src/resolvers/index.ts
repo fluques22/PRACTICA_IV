@@ -71,7 +71,27 @@ export const resolvers = {
         },
     },
     Mutation: {
+        crearPelicula : async (_: unknown, args: {titulo: string, duracionMin: number, edadMinima: number, genero: string}) => {
+            const coleccion = getPeliculasCollection();
+            if(args.duracionMin <= 0 || !([0, 7, 12, 16, 18].includes(args.edadMinima)) || !args.titulo || !args.genero){
+                throw new GraphQLError("PARAMETROS INCORRECTOS", {extensions: { code: "BAD_USER_INPUT" }})
+            }
 
+            const aux = await coleccion.findOne({titulo: args.titulo});
+            if (aux) {throw new GraphQLError("USUARIO DUPLICADO", {extensions: { code: "CONFLICT" }});}
+
+            const resultado = await coleccion.insertOne(args);
+            return await coleccion.findOne({_id: resultado.insertedId});
+        },
+        crearSala : async (_: unknown, args: {nombre: string, filas: number, butacasPorFila: number}) => {
+            const coleccion = getSalasCollection();
+            if(args.filas <= 0 || args.butacasPorFila <= 0 || !args.nombre){
+                throw new GraphQLError("PARAMETROS INCORRECTOS", {extensions: { code: "BAD_USER_INPUT" }})
+            }
+            
+            const resultado = await coleccion.insertOne(args);
+            return await coleccion.findOne({_id: resultado.insertedId});
+        }
     },
 
     Pelicula: {
